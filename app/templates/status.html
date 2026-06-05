@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">System Status</h1>
+  <button class="btn btn-sm btn-outline-primary" onclick="loadStatus()">Refresh</button>
+</div>
+<section class="panel">
+  <dl class="row mb-0" id="status-list"></dl>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>loadStatus();</script>
+{% endblock %}
+

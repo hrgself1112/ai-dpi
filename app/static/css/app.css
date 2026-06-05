@@ -1,0 +1,168 @@
+:root {
+  --panel-border: #dbe3ec;
+  --ink: #16202a;
+  --muted: #607080;
+  --surface: #f6f8fb;
+  --accent: #1769aa;
+  --danger: #b42318;
+  --warning: #b54708;
+  --success: #027a48;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.navbar-brand {
+  letter-spacing: 0;
+}
+
+.panel,
+.metric {
+  background: #fff;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.panel.mb-3 {
+  padding: 12px;
+}
+
+.metric {
+  min-height: 88px;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.metric strong.small {
+  font-size: 18px;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+#pcap-upload-form .form-control {
+  min-width: min(360px, 70vw);
+}
+
+#action-status {
+  color: var(--muted);
+}
+
+#action-status.status-ok {
+  color: var(--success);
+}
+
+#action-status.status-error {
+  color: var(--danger);
+}
+
+.feature-bars {
+  display: grid;
+  gap: 10px;
+}
+
+.feature-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr 64px;
+  gap: 12px;
+  align-items: center;
+}
+
+.feature-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.feature-track {
+  height: 10px;
+  background: #e8eef5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.feature-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.feature-score {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+.badge-severity-critical {
+  background: var(--danger);
+}
+
+.badge-severity-high {
+  background: #c2410c;
+}
+
+.badge-severity-medium {
+  background: var(--warning);
+}
+
+.badge-severity-low {
+  background: var(--success);
+}
+
+.chart-frame {
+  position: relative;
+  width: 100%;
+}
+
+.chart-frame-md {
+  height: 260px;
+}
+
+.chart-frame-sm {
+  height: 190px;
+}
+
+.chart-frame canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .chart-frame-md {
+    height: 220px;
+  }
+
+  .chart-frame-sm {
+    height: 180px;
+  }
+
+  .feature-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .feature-score {
+    text-align: left;
+  }
+}

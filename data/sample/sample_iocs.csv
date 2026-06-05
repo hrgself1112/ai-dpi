@@ -1,0 +1,6 @@
+indicator_type,indicator_value,threat_type,confidence,source,description
+ip,203.0.113.66,Known C2 Server,92,demo-threat-feed,Demo C2 server indicator
+ip,198.51.100.23,Malicious IP,88,demo-threat-feed,Demo malicious IP indicator
+domain,c2-demo.example,Known C2 Domain,95,demo-threat-feed,Demo C2 domain indicator
+domain,update-check.example,Malicious Domain,81,demo-threat-feed,Demo suspicious update domain
+

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Anomalies</h1>
+  <button class="btn btn-sm btn-outline-primary" onclick="loadAnomalies()">Refresh</button>
+</div>
+<section class="panel">
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Type</th><th>Score</th><th>Risk</th><th>Description</th><th>Action</th></tr></thead>
+      <tbody id="anomalies-table"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>loadAnomalies();</script>
+{% endblock %}
+

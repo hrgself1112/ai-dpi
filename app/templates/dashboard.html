@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-1">Dashboard</h1>
+    <div class="text-secondary small">Traffic, threats, anomalies, and model health</div>
+  </div>
+  <button class="btn btn-sm btn-outline-primary" onclick="refreshDashboard()">Refresh</button>
+</div>
+
+<section class="panel mb-3">
+  <div class="d-flex flex-column flex-lg-row gap-2 align-items-lg-center justify-content-between">
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary btn-sm" id="load-demo-btn" onclick="loadDemoData()">Load Demo Data</button>
+      <button class="btn btn-outline-dark btn-sm" id="run-pipeline-btn" onclick="runPipeline()">Run Pipeline</button>
+    </div>
+    <form class="d-flex flex-column flex-sm-row gap-2" id="pcap-upload-form" onsubmit="uploadPcap(event)">
+      <input class="form-control form-control-sm" id="pcap-file" name="file" type="file" accept=".pcap,.pcapng,application/vnd.tcpdump.pcap">
+      <button class="btn btn-outline-primary btn-sm" id="upload-pcap-btn" type="submit">Upload PCAP</button>
+    </form>
+  </div>
+  <div class="small mt-2 d-none" id="action-status"></div>
+</section>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl-2"><div class="metric"><span>Packets</span><strong id="metric-packets">0</strong></div></div>
+  <div class="col-6 col-xl-2"><div class="metric"><span>Flows</span><strong id="metric-flows">0</strong></div></div>
+  <div class="col-6 col-xl-2"><div class="metric"><span>Threats</span><strong id="metric-threats">0</strong></div></div>
+  <div class="col-6 col-xl-2"><div class="metric"><span>Anomalies</span><strong id="metric-anomalies">0</strong></div></div>
+  <div class="col-6 col-xl-2"><div class="metric"><span>Accuracy</span><strong id="metric-accuracy">0%</strong></div></div>
+  <div class="col-6 col-xl-2"><div class="metric"><span>Model</span><strong class="small" id="metric-model">Fallback</strong></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-4">
+    <section class="panel">
+      <h2 class="h6">Protocol Distribution</h2>
+      <div class="chart-frame chart-frame-md">
+        <canvas id="protocolChart"></canvas>
+      </div>
+    </section>
+  </div>
+  <div class="col-xl-8">
+    <section class="panel">
+      <h2 class="h6">Traffic Timeline</h2>
+      <div class="chart-frame chart-frame-md">
+        <canvas id="trafficChart"></canvas>
+      </div>
+    </section>
+  </div>
+  <div class="col-xl-6">
+    <section class="panel">
+      <h2 class="h6">Threat Timeline</h2>
+      <div class="chart-frame chart-frame-sm">
+        <canvas id="threatChart"></canvas>
+      </div>
+    </section>
+  </div>
+  <div class="col-xl-6">
+    <section class="panel">
+      <h2 class="h6">Anomaly Trend</h2>
+      <div class="chart-frame chart-frame-sm">
+        <canvas id="anomalyChart"></canvas>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>refreshDashboard();</script>
+{% endblock %}

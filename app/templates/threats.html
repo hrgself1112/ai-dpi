@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Threats</h1>
+  <button class="btn btn-sm btn-outline-primary" onclick="loadThreats()">Refresh</button>
+</div>
+<div class="row g-3">
+  <div class="col-xl-8">
+    <section class="panel">
+      <h2 class="h6">Detections</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Severity</th><th>Type</th><th>MITRE</th><th>Evidence</th></tr></thead>
+          <tbody id="threats-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="col-xl-4">
+    <section class="panel">
+      <h2 class="h6">Rules</h2>
+      <div id="rules-list" class="vstack gap-2"></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>loadThreats();</script>
+{% endblock %}
+

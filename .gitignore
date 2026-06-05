@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+data/*.sqlite3
+data/*.db
+app/ml/artifacts/*.joblib
+app/ml/artifacts/*.json
+*.pcap
+*.pcapng
+!data/sample/demo_traffic.pcap

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Traffic Analysis</h1>
+  <button class="btn btn-sm btn-outline-primary" onclick="loadTraffic()">Refresh</button>
+</div>
+<div class="row g-3">
+  <div class="col-xl-8">
+    <section class="panel">
+      <h2 class="h6">Flows</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Source</th><th>Destination</th><th>Protocol</th><th>Packets</th><th>Bytes</th><th>Class</th><th>Confidence</th></tr></thead>
+          <tbody id="flows-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="col-xl-4">
+    <section class="panel">
+      <h2 class="h6">Top Talkers</h2>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead><tr><th>Host</th><th>Bytes</th><th>Packets</th></tr></thead>
+          <tbody id="talkers-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>loadTraffic();</script>
+{% endblock %}
+

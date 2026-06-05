@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Models</h1>
+  <button class="btn btn-sm btn-outline-primary" onclick="loadModels()">Refresh</button>
+</div>
+<div class="row g-3">
+  <div class="col-xl-7">
+    <section class="panel">
+      <h2 class="h6">Training Runs</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Model</th><th>Algorithm</th><th>Accuracy</th><th>F1</th><th>Active</th></tr></thead>
+          <tbody id="models-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="col-xl-5">
+    <section class="panel">
+      <h2 class="h6">Datasets</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Name</th><th>Status</th><th>CSV</th></tr></thead>
+          <tbody id="datasets-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="col-12">
+    <section class="panel">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="h6 mb-0">Feature Importance</h2>
+        <span class="small text-secondary" id="feature-importance-model">No active model</span>
+      </div>
+      <div class="feature-bars" id="feature-importance-list"></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>loadModels();</script>
+{% endblock %}
